@@ -40,7 +40,7 @@ def export_csv(data: LibraryData, books_file: str, users_file: str) -> None:
         for book in data.books
     ]
     user_rows = [
-        user.model_dump() | {"borrowed_isbns": ";".join(user.borrowed_isbns)}
+        user.model_dump() | {"borrowed_isbns": ", ".join(user.borrowed_isbns)}
         for user in data.users
     ]
 
