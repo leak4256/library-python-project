@@ -100,7 +100,14 @@ def main() -> None:
         return
 
     library = Library(data)
+    try:
+        run_menu(library)
+    except (EOFError, KeyboardInterrupt):
+        # Ctrl+D / Ctrl+C: leave quietly, without saving half-done work.
+        print("\nExiting without saving.")
 
+
+def run_menu(library: Library) -> None:
     while True:
         print(MENU)
         choice = input("Enter choice: ").strip()
@@ -108,7 +115,7 @@ def main() -> None:
         if choice == "7":
             save_data(library.data, DATA_FILE)
             print("Data saved. Goodbye!")
-            break
+            return
 
         action = ACTIONS.get(choice)
         if action is None:
@@ -124,7 +131,6 @@ def main() -> None:
         except LibraryError as error:
             print(f"Error: {error}")
         print()
-
 
 if __name__ == "__main__":
     main()

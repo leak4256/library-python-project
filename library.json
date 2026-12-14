@@ -1,0 +1,66 @@
+{
+  "books": [
+    {
+      "isbn": "9780132350884",
+      "title": "Clean Code",
+      "author": "Robert Martin",
+      "pages": 464,
+      "category": "science",
+      "is_available": false
+    },
+    {
+      "isbn": "9780451524935",
+      "title": "1984",
+      "author": "George Orwell",
+      "pages": 328,
+      "category": "fiction",
+      "is_available": false
+    },
+    {
+      "isbn": "9780061120084",
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "pages": 336,
+      "category": "fiction",
+      "is_available": true
+    },
+    {
+      "isbn": "9780062316097",
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "pages": 464,
+      "category": "history",
+      "is_available": false
+    },
+    {
+      "isbn": "9780553380163",
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "pages": 212,
+      "category": "science",
+      "is_available": true
+    }
+  ],
+  "users": [
+    {
+      "user_id": "u1",
+      "name": "Dana",
+      "borrowed_isbns": [
+        "9780132350884",
+        "9780062316097"
+      ]
+    },
+    {
+      "user_id": "u2",
+      "name": "Noa",
+      "borrowed_isbns": [
+        "9780451524935"
+      ]
+    },
+    {
+      "user_id": "u3",
+      "name": "Maya",
+      "borrowed_isbns": []
+    }
+  ]
+}
