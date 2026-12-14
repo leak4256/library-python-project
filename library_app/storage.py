@@ -1,7 +1,7 @@
 import csv
 from pathlib import Path
 
-from library_app.models import Book, LibraryData
+from library_app.models import Book, LibraryData, User
 
 
 def load_data(filename: str) -> LibraryData:
@@ -22,17 +22,27 @@ def save_data(data: LibraryData, filename: str) -> None:
     Path(filename).write_text(data.model_dump_json(indent=2), encoding="utf-8")
 
 
-def export_books_csv(data: LibraryData, filename: str) -> int:
-    """Write all books to a CSV file (one row per book). Returns how many books were written.
-
-    The columns come from the Book model itself, so a new field in Book
-    becomes a new column automatically.
-    utf-8-sig lets Excel show Hebrew text correctly.
-    """
-    columns = list(Book.model_fields)
+def write_csv(filename: str, columns: list[str], rows: list[dict]) -> None:
+    """Write rows (dicts) to a CSV file. utf-8-sig lets Excel show Hebrew correctly."""
     with open(filename, "w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=columns)
         writer.writeheader()
-        for book in data.books:
-            writer.writerow(book.model_dump())
-    return len(data.books)
+        writer.writerows(rows)
+
+
+def export_csv(data: LibraryData, books_file: str, users_file: str) -> None:
+    """Export books and users to two CSV files."""
+    # isbn -> user_id of the user who borrowed it
+    borrowed_by = {isbn: user.user_id for user in data.users for isbn in user.borrowed_isbns}
+
+    book_rows = [
+        book.model_dump() | {"borrowed_by": borrowed_by.get(book.isbn, "")}
+        for book in data.books
+    ]
+    user_rows = [
+        user.model_dump() | {"borrowed_isbns": ";".join(user.borrowed_isbns)}
+        for user in data.users
+    ]
+
+    write_csv(books_file, [*Book.model_fields, "borrowed_by"], book_rows)
+    write_csv(users_file, list(User.model_fields), user_rows)

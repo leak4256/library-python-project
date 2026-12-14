@@ -2,10 +2,11 @@ from pydantic import ValidationError
 
 from library_app.library import Library, LibraryError
 from library_app.models import Book, User
-from library_app.storage import export_books_csv, load_data, save_data
+from library_app.storage import export_csv, load_data, save_data
 
 DATA_FILE = "library.json"
-CSV_FILE = "library.csv"
+BOOKS_CSV = "books.csv"
+USERS_CSV = "users.csv"
 
 MENU = """===== Library Menu =====
 1. Add book
@@ -15,7 +16,7 @@ MENU = """===== Library Menu =====
 5. Show available books
 6. Search books
 7. Save and exit
-8. Export books to CSV
+8. Export to CSV
 ========================"""
 
 
@@ -72,9 +73,10 @@ def search_books(library: Library) -> None:
     print_books(library.search_books(keyword))
 
 
-def export_csv(library: Library) -> None:
-    count = export_books_csv(library.data, CSV_FILE)
-    print(f"Exported {count} books to {CSV_FILE}")
+def export_to_csv(library: Library) -> None:
+    export_csv(library.data, BOOKS_CSV, USERS_CSV)
+    print(f"Exported {len(library.data.books)} books to {BOOKS_CSV}")
+    print(f"Exported {len(library.data.users)} users to {USERS_CSV}")
 
 
 ACTIONS = {
@@ -84,7 +86,7 @@ ACTIONS = {
     "4": return_book,
     "5": show_available,
     "6": search_books,
-    "8": export_csv,
+    "8": export_to_csv,
 }
 
 
