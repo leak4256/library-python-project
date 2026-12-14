@@ -36,7 +36,7 @@ class Book(BaseModel):
 
     def __str__(self) -> str:
         status = "available" if self.is_available else "borrowed"
-        return f"{self.title} by {self.author} ({self.category}, {self.pages} pages) - {status}"
+        return f"{self.title} by {self.author} ({self.isbn}) - {status}"
 
 
 class User(BaseModel):
