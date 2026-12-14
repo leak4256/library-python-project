@@ -1,6 +1,7 @@
+import csv
 from pathlib import Path
 
-from library_app.models import LibraryData
+from library_app.models import Book, LibraryData
 
 
 def load_data(filename: str) -> LibraryData:
@@ -19,3 +20,19 @@ def load_data(filename: str) -> LibraryData:
 def save_data(data: LibraryData, filename: str) -> None:
     """Write the whole library to a JSON file."""
     Path(filename).write_text(data.model_dump_json(indent=2), encoding="utf-8")
+
+
+def export_books_csv(data: LibraryData, filename: str) -> int:
+    """Write all books to a CSV file (one row per book). Returns how many books were written.
+
+    The columns come from the Book model itself, so a new field in Book
+    becomes a new column automatically.
+    utf-8-sig lets Excel show Hebrew text correctly.
+    """
+    columns = list(Book.model_fields)
+    with open(filename, "w", newline="", encoding="utf-8-sig") as file:
+        writer = csv.DictWriter(file, fieldnames=columns)
+        writer.writeheader()
+        for book in data.books:
+            writer.writerow(book.model_dump())
+    return len(data.books)

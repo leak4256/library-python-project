@@ -2,9 +2,10 @@ from pydantic import ValidationError
 
 from library_app.library import Library, LibraryError
 from library_app.models import Book, User
-from library_app.storage import load_data, save_data
+from library_app.storage import export_books_csv, load_data, save_data
 
 DATA_FILE = "library.json"
+CSV_FILE = "library.csv"
 
 MENU = """===== Library Menu =====
 1. Add book
@@ -14,6 +15,7 @@ MENU = """===== Library Menu =====
 5. Show available books
 6. Search books
 7. Save and exit
+8. Export books to CSV
 ========================"""
 
 
@@ -70,6 +72,11 @@ def search_books(library: Library) -> None:
     print_books(library.search_books(keyword))
 
 
+def export_csv(library: Library) -> None:
+    count = export_books_csv(library.data, CSV_FILE)
+    print(f"Exported {count} books to {CSV_FILE}")
+
+
 ACTIONS = {
     "1": add_book,
     "2": add_user,
@@ -77,6 +84,7 @@ ACTIONS = {
     "4": return_book,
     "5": show_available,
     "6": search_books,
+    "8": export_csv,
 }
 
 
@@ -102,7 +110,7 @@ def main() -> None:
 
         action = ACTIONS.get(choice)
         if action is None:
-            print("Invalid choice, please enter a number from 1 to 7.")
+            print("Invalid choice, please enter a number from 1 to 8.")
             print()
             continue
 
