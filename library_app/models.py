@@ -31,7 +31,7 @@ class Book(BaseModel):
     def check_isbn(cls, value: str) -> str:
         value = clean_text(value)
         if len(value) != 13 or not (value.isascii() and value.isdigit()):
-            raise ValueError("ISBN must be exactly 13 digits")
+            raise ValueError("must be exactly 13 digits")
         return value
 
     def __str__(self) -> str:
@@ -54,7 +54,7 @@ class User(BaseModel):
         return clean_text(value)
 
     def __str__(self) -> str:
-        return f"{self.name} ({self.user_id}) - {len(self.borrowed_isbns)}/{self.MAX_BOOKS} books borrowed"
+        return f"{self.name} (ID: {self.user_id}) - borrowed: {self.borrowed_isbns}"
 
 
 class LibraryData(BaseModel):
